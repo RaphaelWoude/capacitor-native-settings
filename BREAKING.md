@@ -11,7 +11,7 @@
 
 ### ⚠️ Breaking Change: Capacitor 9
 
-This plugin now supports Capacitor 9 only. The plugin API is unchanged. Update your app to Capacitor 9 first (see [Updating to Capacitor 9](https://capacitorjs.com/docs/updating/9-0)), then run `npx cap sync` after updating this package.
+Version 9 of this plugin requires Capacitor 9. The plugin API is unchanged. Update your app to Capacitor 9 first (see [Updating to Capacitor 9](https://capacitorjs.com/docs/updating/9-0)), then run `npx cap sync` after updating this package.
 
 Capacitor 9 raises the minimum requirements:
 
@@ -19,7 +19,7 @@ Capacitor 9 raises the minimum requirements:
 * Android minimum SDK 26 (Android 8.0)
 * Node.js 24 or later
 
-If you want to use this plugin with Capacitor 8, install version 8:
+Apps that stay on Capacitor 8 can keep using version 8 of this plugin:
 
 ```bash
 npm i capacitor-native-settings@8
