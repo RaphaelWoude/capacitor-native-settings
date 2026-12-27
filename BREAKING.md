@@ -1,8 +1,23 @@
 ## Versions
 
+- [Version 9.0.0](#version-900)
 - [Version 8.1.0](#version-810)
 - [Version 8.0.0](#version-800)
 - [Version 4.x.x](#version-4xx)
+
+---
+
+## Version 9.0.0
+
+### ⚠️ Breaking Change: Capacitor 9
+
+Version 9 of this plugin requires Capacitor 9. The plugin API is unchanged. Update your app to Capacitor 9 first (see [Updating to Capacitor 9](https://capacitorjs.com/docs/updating/9-0)), then run `npx cap sync` after updating this package.
+
+Capacitor 9 raises the minimum requirements:
+
+* iOS 16.0 or later, built with Xcode 27 or later
+* Android minimum SDK 26 (Android 8.0)
+* Node.js 24 or later
 
 ---
 
