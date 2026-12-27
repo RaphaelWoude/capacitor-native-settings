@@ -19,12 +19,6 @@ Capacitor 9 raises the minimum requirements:
 * Android minimum SDK 26 (Android 8.0)
 * Node.js 24 or later
 
-Apps that stay on Capacitor 8 can keep using version 8 of this plugin:
-
-```bash
-npm i capacitor-native-settings@8
-```
-
 ---
 
 ## Version 8.1.0
