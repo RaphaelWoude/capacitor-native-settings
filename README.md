@@ -26,13 +26,7 @@ npx cap sync
 ```js
 import { NativeSettings, AndroidSettings, IOSSettings } from 'capacitor-native-settings';
 
-/**
- * ⚠️ iOS limitation
- *
- * Apple officially supports opening only the app-specific settings screen.
- * Other options rely on undocumented URL schemes and may stop working
- * or cause App Store rejection.
- */
+// ⚠️ See "iOS limitations" below before using other iOS options.
 NativeSettings.open({
   optionAndroid: AndroidSettings.ApplicationDetails, 
   optionIOS: IOSSettings.App
@@ -42,17 +36,18 @@ NativeSettings.openAndroid({
   option: AndroidSettings.ApplicationDetails,
 });
 
-/**
- * ⚠️ iOS limitation
- *
- * Apple officially supports opening only the app-specific settings screen.
- * Other options rely on undocumented URL schemes and may stop working
- * or cause App Store rejection.
- */
+// ⚠️ See "iOS limitations" below before using other iOS options.
 NativeSettings.openIOS({
   option: IOSSettings.App,
 });
 ```
+
+## iOS limitations
+
+- **Only `IOSSettings.App` is officially supported by Apple.** Other options rely on
+  undocumented URL schemes and may stop working or cause App Store rejection.
+- **Test on a real device.** The iOS Simulator may open the main Settings app instead
+  of the requested screen, even for `IOSSettings.App`.
 
 ## API
 
