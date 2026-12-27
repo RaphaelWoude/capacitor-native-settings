@@ -4,13 +4,15 @@ Capacitor plugin to open native settings screens for Android and iOS.
 
 ## Plugin versions
 
-| Capacitor version | Plugin version                                    |
-| ---------- | ----------------------------------------- |
-| v7 | >= v7.0.1 |
-| v6 | >= v6.0.0 |
-| v5 | >= v5.0.0 |
-| v4 | >= v4.0.0 |
-| v3 | <= v2.0.1 |
+| Capacitor version | Plugin version |
+| ----------------- | -------------- |
+| v9                | >= v9.0.0      |
+| v8                | >= v8.0.0      |
+| v7                | >= v7.0.1      |
+| v6                | >= v6.0.0      |
+| v5                | >= v5.0.0      |
+| v4                | >= v4.0.0      |
+| v3                | <= v0.2.1      |
 
 ## Install
 
@@ -21,17 +23,10 @@ npx cap sync
 
 ## Example
 
-```JS
+```js
 import { NativeSettings, AndroidSettings, IOSSettings } from 'capacitor-native-settings';
 
-/**
- * Note that the only supported option by Apple is "App".
- * Using other options might break in future iOS versions
- * or have your app rejected from the App Store.
- *
- * Also note that the iOS Simulator will sometimes only
- * open the Settings app, instead of the specified option.
- */
+// ⚠️ See "iOS limitations" below before using other iOS options.
 NativeSettings.open({
   optionAndroid: AndroidSettings.ApplicationDetails, 
   optionIOS: IOSSettings.App
@@ -41,18 +36,18 @@ NativeSettings.openAndroid({
   option: AndroidSettings.ApplicationDetails,
 });
 
-/**
- * Note that the only supported option by Apple is "App".
- * Using other options might break in future iOS versions
- * or have your app rejected from the App Store.
- *
- * Also note that the iOS Simulator will sometimes only
- * open the Settings app, instead of the specified option.
- */
+// ⚠️ See "iOS limitations" below before using other iOS options.
 NativeSettings.openIOS({
   option: IOSSettings.App,
 });
 ```
+
+## iOS limitations
+
+- **Only `IOSSettings.App` is officially supported by Apple.** Other options rely on
+  undocumented URL schemes and may stop working or cause App Store rejection.
+- **Test on a real device.** The iOS Simulator may open the main Settings app instead
+  of the requested screen, even for `IOSSettings.App`.
 
 ## API
 
@@ -69,22 +64,21 @@ NativeSettings.openIOS({
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
+Capacitor NativeSettings plugin interface.
+
+Provides access to native Android and iOS system settings screens.
+
 ### open(...)
 
 ```typescript
-open(option: PlatformOptions) => Promise<{ status: boolean; }>
+open(options: PlatformOptions) => Promise<{ status: boolean; }>
 ```
 
-Opens the specified options on android & ios.
-Note that the only supported option by Apple is "App". Using other options
-might break in future iOS versions or have your app rejected in the App Store.
+Opens the specified settings option on the current platform.
 
-**Also note that the iOS Simulator will sometimes only open the Settings app,
-instead of the specified option, including the officially supported "App".**
-
-| Param        | Type                                                        | Description                                    |
-| ------------ | ----------------------------------------------------------- | ---------------------------------------------- |
-| **`option`** | <code><a href="#platformoptions">PlatformOptions</a></code> | <a href="#platformoptions">PlatformOptions</a> |
+| Param         | Type                                                        | Description                         |
+| ------------- | ----------------------------------------------------------- | ----------------------------------- |
+| **`options`** | <code><a href="#platformoptions">PlatformOptions</a></code> | Platform-specific settings options. |
 
 **Returns:** <code>Promise&lt;{ status: boolean; }&gt;</code>
 
@@ -94,16 +88,14 @@ instead of the specified option, including the officially supported "App".**
 ### openAndroid(...)
 
 ```typescript
-openAndroid(option: AndroidOptions) => Promise<{ status: boolean; }>
+openAndroid(options: AndroidOptions) => Promise<{ status: boolean; }>
 ```
 
-Opens the specified option in android.
-Only use this if you have made sure the user is on android.
-This can be done by checking the platform before hand.
+Opens the specified Android settings screen.
 
-| Param        | Type                                                      | Description                                  |
-| ------------ | --------------------------------------------------------- | -------------------------------------------- |
-| **`option`** | <code><a href="#androidoptions">AndroidOptions</a></code> | <a href="#androidoptions">AndroidOptions</a> |
+| Param         | Type                                                      | Description               |
+| ------------- | --------------------------------------------------------- | ------------------------- |
+| **`options`** | <code><a href="#androidoptions">AndroidOptions</a></code> | Android settings options. |
 
 **Returns:** <code>Promise&lt;{ status: boolean; }&gt;</code>
 
@@ -113,22 +105,14 @@ This can be done by checking the platform before hand.
 ### openIOS(...)
 
 ```typescript
-openIOS(option: IOSOptions) => Promise<{ status: boolean; }>
+openIOS(options: IOSOptions) => Promise<{ status: boolean; }>
 ```
 
-Opens the specified option on iOS.
-Only use this if you have made sure the user is on iOS.
-This can be done by checking the platform before hand.
+Opens the specified iOS settings screen.
 
-Note that the only supported option by Apple is "App". Using other options
-might break in future iOS versions or have your app rejected in the App Store.
-
-**Also note that the iOS Simulator will sometimes only open the Settings app,
-instead of the specified option, including the officially supported "App".**
-
-| Param        | Type                                              | Description                          |
-| ------------ | ------------------------------------------------- | ------------------------------------ |
-| **`option`** | <code><a href="#iosoptions">IOSOptions</a></code> | <a href="#iosoptions">IOSOptions</a> |
+| Param         | Type                                              | Description           |
+| ------------- | ------------------------------------------------- | --------------------- |
+| **`options`** | <code><a href="#iosoptions">IOSOptions</a></code> | iOS settings options. |
 
 **Returns:** <code>Promise&lt;{ status: boolean; }&gt;</code>
 
@@ -140,6 +124,8 @@ instead of the specified option, including the officially supported "App".**
 
 #### PlatformOptions
 
+Platform-specific options.
+
 | Prop                | Type                                                        |
 | ------------------- | ----------------------------------------------------------- |
 | **`optionAndroid`** | <code><a href="#androidsettings">AndroidSettings</a></code> |
@@ -148,12 +134,16 @@ instead of the specified option, including the officially supported "App".**
 
 #### AndroidOptions
 
+Android-only options.
+
 | Prop         | Type                                                        |
 | ------------ | ----------------------------------------------------------- |
 | **`option`** | <code><a href="#androidsettings">AndroidSettings</a></code> |
 
 
 #### IOSOptions
+
+iOS-only options.
 
 | Prop         | Type                                                |
 | ------------ | --------------------------------------------------- |
@@ -208,8 +198,8 @@ instead of the specified option, including the officially supported "App".**
 | **`TextToSpeech`**           | <code>'text_to_speech'</code>           | Show settings for configuring Text-to-Speech (TTS) output                                                                                                     |
 | **`Usage`**                  | <code>'usage'</code>                    | Show settings to control access to usage information                                                                                                          |
 | **`UserDictionary`**         | <code>'user_dictionary'</code>          | Show settings to manage the user input dictionary                                                                                                             |
-| **`VoiceInput`**             | <code>'voice_input'</code>              | Show settings to configure input methods, in particular allowing the user to enable input methods                                                                                                                 |
-| **`VPN`**             | <code>'vpn'</code>              | Show settings to allow configuration of VPN                                                                                                                 |
+| **`VoiceInput`**             | <code>'voice_input'</code>              | Show settings to configure input methods, in particular allowing the user to enable input methods                                                             |
+| **`VPN`**                    | <code>'vpn'</code>                      | Show settings to allow configuration of VPN                                                                                                                   |
 | **`Wifi`**                   | <code>'wifi'</code>                     | Show settings to allow configuration of Wi-Fi                                                                                                                 |
 | **`WifiIp`**                 | <code>'wifi_ip'</code>                  | Show settings to allow configuration of a static IP address for Wi-Fi                                                                                         |
 | **`Wireless`**               | <code>'wireless'</code>                 | Show settings to allow configuration of wireless controls such as Wi-Fi, Bluetooth and Mobile networks                                                        |
@@ -247,7 +237,7 @@ instead of the specified option, including the officially supported "App".**
 | **`SoftwareUpdate`**           | <code>'softwareUpdate'</code>           | Software update screen.                                                                                                   |
 | **`Store`**                    | <code>'store'</code>                    | Store settings.                                                                                                           |
 | **`Tracking`**                 | <code>'tracking'</code>                 | Tracking settings.                                                                                                        |
-| **`VPN`**                | <code>'vpn'</code>                | VPN settings.                                                                                                       |
+| **`VPN`**                      | <code>'vpn'</code>                      | VPN settings.                                                                                                             |
 | **`Wallpaper`**                | <code>'wallpaper'</code>                | Wallpaper settings.                                                                                                       |
 | **`WiFi`**                     | <code>'wifi'</code>                     | WiFi settings.                                                                                                            |
 | **`Tethering`**                | <code>'tethering'</code>                | Tethering settings (used to create a hotspot with mobile data).                                                           |
