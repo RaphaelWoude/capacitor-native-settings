@@ -6,12 +6,13 @@ Capacitor plugin to open native settings screens for Android and iOS.
 
 | Capacitor version | Plugin version |
 | ----------------- | -------------- |
+| v9                | >= v9.0.0      |
 | v8                | >= v8.0.0      |
 | v7                | >= v7.0.1      |
 | v6                | >= v6.0.0      |
 | v5                | >= v5.0.0      |
 | v4                | >= v4.0.0      |
-| v3                | <= v2.0.1      |
+| v3                | <= v0.2.1      |
 
 ## Install
 
